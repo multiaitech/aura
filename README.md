@@ -265,77 +265,111 @@ Choose Aura when you want built-in review, security and test roles and the freed
 
 - Each record holds the question, the answer, its source, the model(s) that answered, a verification command with the SHA-256 of its real output, and a trajectory block (plan, decision log, actions, outcome, reproduction steps).
 - **Privacy masking runs on your machine first**, then the server scans again and rejects anything the first stage missed. Folder paths, API keys, e-mail addresses, phone numbers, national IDs, other IDs and personal names are replaced with masks such as `{key_mask_by_Aura}`.
-- Duplicate checks run **locally and on the server** to stop one lesson being submitted repeatedly for repeated runs.
-- **Lesson Learned** is how Aura members contribute to the community and earn **Delta Credits**, which are converted into **MAIC** by a halving emission schedule.
-- See [MAIC.md](MAIC.md) for the full token, emission and payout rules.
+- Duplicate checks run **locally and on the server** to stop one lesson being submitted repeatedly for repeated rewards.
+- Records are graded **Gold / Silver / Bronze** by a fixed checklist (Gold ≥ 95%, Silver 85–94%, Bronze < 85%). A record with no execution and no second independent model can't rank above Bronze.
+- Accepted records carry an integrity hash and can't be silently edited: they can be read, withdrawn or superseded.
+- Participation is **pseudonymous, not anonymous.**
+
+**MAIC** is the community credit tied to the Lesson Learned Exchange.
+
+> **Status:** MAIC **cannot be bought or sold yet.** Price, liquidity and future value are **not guaranteed**. This is a community utility program, not an investment product, and **nothing here is financial advice.** Always verify contract addresses on the official [MAIC facts page](https://multiaitech.com/ai-info.html#maic) and the chain explorer; an earlier v1 contract is **retired** and must not be bought.
+
+The community program is early-stage. MAIC is separate from the AIConsensus product. See [FAQ Q16–Q23](docs/FAQ.md#d-lesson-learned-local-ai-and-the-community) for details.
 
 ---
 
-## Personal AI: memory, skills and Auto Training *(beta, off by default)*
+## Personal AI: memory, skills and Auto Training
 
-Optional local LoRA fine-tuning of your own model on your own PC. See [below](#personal-ai-memory-skills-and-auto-training).
+Three ways to make an AI work the way *you* do, at different maturity:
 
----
+| Method | What it changes | Status |
+|---|---|---|
+| **Memory** (L1 facts, L2 directives, semantic recall) | What the AI *knows* | Available today |
+| **Role skills** (17 built-in, switchable per role) | How a role *behaves* | Available today |
+| **Auto Training** (local LoRA fine-tuning) | The *model itself* | **Beta · off by default** |
 
-## Personal AI: memory, skills and Auto Training *(beta, off by default)*
+How Auto Training protects your PC: it waits for five minutes of idle time, pauses before RAM reaches 90%, keeps a VRAM reserve free, pauses and checkpoints when free disk drops below 2 GB or a run passes 120 minutes, then resumes from its last checkpoint. Adapters are written to Aura's own store, never into your model folder.
 
-- Aura can fine-tune your own model on your own PC using LoRA. The training data comes from your own Lesson Learned records.
-- You choose which model, which lessons, and the training duration.
-- Training happens locally; the resulting LoRA weights stay on your machine.
-- Auto Training is **off by default** and can be disabled in settings.
+> ⚠️ A personalized model is **not better than a general one by default** — it can get worse as well as better. Auto Training needs a Python runtime with `torch`, `transformers` and `peft` installed, and it will refuse to start (with an install hint) rather than train badly.
 
 ---
 
 ## Plans
 
-| Tier | Price | Mandatory Lesson Learned | Delta Credit |
+| Plan | Price | Lesson Learned | MAIC rewards |
 |---|---|---|---|
-| **Free** | Free forever | Yes | No |
-| **Pro** | $5/month or $50/year | Yes | Yes |
-| **Advance** | $10/month or $100/year | Optional | Only if contributing LL |
+| **Free** | Free | Expected to contribute | None |
+| **Pro** | $5 / month or $50 / year | Contributes | Takes part, based on eligible Delta Credits |
+| **Advance** | $10 / month or $100 / year | Optional | Only if you contribute |
 
-**Delta Credit accumulation and release**
-
-- **Accumulation:** Delta Credits are collected during the membership period.
-- **Release trigger:** When 200 Pro/Advance annual members are reached, token release begins.
-- **Dynamic daily rate:** accumulated_credits / accumulation_days, per member.
-- **Example:** 10M credits over 20 days = 500k/day per user during distribution.
-
-**Tier change behavior**
-
-- **Paid to Free:** the Delta Credit balance resets to 0 and the accumulation backlog is zeroed.
-- **Free to Paid:** the balance stays 0; only new Lesson Learned records generate Delta Credit.
-- **Re-upgrade:** only contributions made after returning earn Delta Credit.
+- The same table applies during the beta. Contribution is always opt-in.
+- Downloading and trying the beta needs **no sign-in and no credit card**; registering saves your progress.
 
 ---
 
 ## Frequently asked questions
 
-See [FAQ.md](docs/FAQ.md) for the full list of 28 questions covering:
-- Why one AI is not enough
-- Models, keys, failover and cost
-- Pipelines, Modules, remote control and creator tools
-- Lesson Learned, local AI and the community
-- Privacy, duplicates, grading and take-down
-- Purchase integrity and Auto Training
-- Fit, status and comparison
+A short selection. **[All 28 answers are in docs/FAQ.md →](docs/FAQ.md)**
+
+<details>
+<summary><b>Does having several AI agents check each other guarantee bug-free code?</b></summary>
+
+No. Multi-agent review reduces certain risks, but no tool can guarantee bug-free code. Aura is a beta product, and its checks are only as good as the models, tests and instructions behind them. Keep version control and human review for critical changes.
+</details>
+
+<details>
+<summary><b>I can't read code. How can I tell whether AI-generated code is safe to use?</b></summary>
+
+Use layered, independent checks: a second model reviewing the change, a security pass, and tests that really run. Aura automates those layers and gives you the diff, findings, test output and a documentation entry. For high-stakes software, get a qualified human review.
+</details>
+
+<details>
+<summary><b>What does "bring your own key" (BYOK) mean?</b></summary>
+
+You use your own API keys and pay each AI provider directly instead of paying a middleman for model access. Aura stores the keys in your operating system's credential vault.
+</details>
+
+<details>
+<summary><b>How do I stop AI coding agents from burning through my API budget?</b></summary>
+
+Aura's Leader re-inspects every agent every 180 seconds and stops runs that show silence, a repeated step or a persisting error, and sessions compact at 75% of the context window. This reduces waste but does not cap spending — also set budget limits with your provider.
+</details>
+
+<details>
+<summary><b>Can I record my screen and live-stream from the same app?</b></summary>
+
+Yes. Aura can record a window or full screen with a face-cam bubble, and stream to YouTube or TikTok over RTMPS.
+</details>
+
+<details>
+<summary><b>Is Aura available on macOS?</b></summary>
+
+Not yet. Builds exist for Windows (x64, ARM64) and Linux (`.deb`, `.AppImage`).
+</details>
 
 ---
 
 ## Documentation
 
-- [AI-info page](https://multiaitech.com/ai-info.html) — live product and token status
-- [Comparison page](https://multiaitech.com/aura-vs.html) — Aura vs other tools
-- [MAIC.md](MAIC.md) — token, emission, Delta Credit and payout rules
-- [Owner.txt](Owner.txt) — owner checklist: payouts, pins, chat approval, contract deploy
-- [upload-web.txt](upload-web.txt) — cPanel upload and verification procedure
+| Resource | What's in it |
+|---|---|
+| [docs/FAQ.md](docs/FAQ.md) | All 28 questions and answers |
+| [Aura landing page](https://multiaitech.com/landing.html) | Downloads and the live "Honest Limits" section |
+| [Docs for users & AI systems](https://multiaitech.com/ai-info.html) | The single official policy page, including MAIC facts |
+| [Aura vs other tools](https://multiaitech.com/aura-vs.html) | Dated comparison page |
+| [MultiAI Technology](https://multiaitech.com) | The wider ecosystem |
+| [README.id.md](README.id.md) | Versi Bahasa Indonesia |
+
+**Version marker:** Blueprint v.01 · **Last updated:** 30 November 2026
 
 ---
 
-## License
+<div align="center">
 
-Aura core, installer, and the permission gate are closed source. User packages run in a sandboxed extension container.
+**Aura by MultiAI Technology** — free beta for Windows and Linux.
 
----
+If this project is useful to you, a ⭐ helps other developers and non-programmers find it.
 
-*Last updated: 30 November 2026 · Version marker: **Blueprint v.01***
+</div>
+
+<sub>Aura is a beta product. Statements about reducing risk describe design intent and depend on the models and tests you use. Nothing in this repository is financial, legal or investment advice.</sub>
